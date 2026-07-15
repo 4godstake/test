@@ -1,0 +1,40 @@
+\subsubsection{Results and Analysis}
+
+The measured output characteristics of the BC337 transistor for base currents ranging from
+\SI{10}{\micro\ampere} to \SI{50}{\micro\ampere} are presented in
+Figure~\ref{fig:bjt_output}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{figures/preliminary/bjt_output.png}
+    \caption{Measured output characteristics of the BC337 transistor in the common-emitter configuration for different base currents.}
+    \label{fig:bjt_output}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Estimated DC current gain of the BC337 transistor in the active region.}
+\label{tab:beta}
+
+\begin{tabular}{ccc}
+\toprule
+\textbf{Base Current} & \textbf{Current Gain} & \textbf{Remarks} \\
+\textbf{($\mu$A)} & \textbf{$\beta = I_C/I_B$} & \\
+\midrule
+10 & 424.0 & Active region \\
+20 & 387.4 & Active region \\
+30 & 412.3 & Active region \\
+40 & 433.7 & Active region \\
+50 & 432.4 & Active region \\
+\midrule
+\multicolumn{2}{r}{\textbf{Average Gain}} & \textbf{418} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+For each fixed base current, the collector current initially increases rapidly with the collector--emitter voltage, corresponding to transistor operation in the saturation region.
+
+As the collector--emitter voltage increases, the transistor enters the active region, where the collector current becomes nearly independent of \(V_{CE}\). The output characteristics therefore exhibit the expected nearly horizontal behavior, indicating that the collector current is controlled primarily by the base current rather than by the collector voltage.
+
+Increasing the base current shifts the entire family of characteristics upward, demonstrating the transistor's current amplification property. A slight positive slope is observed in the active region for all curves, reflecting the non-ideal output characteristics of the practical device. The current gain was estimated from the ratio \(I_C/I_B\) in the active region and was found to be consistent with the expected operating range of the BC337 transistor.

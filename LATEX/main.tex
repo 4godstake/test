@@ -1,0 +1,132 @@
+\documentclass[12pt,a4paper]{article}
+
+% Packages
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{pgfplots}
+\usepackage{pgfplotstable}
+\pgfplotsset{compat=1.18}
+\usepackage{hyperref}
+\usepackage{subcaption}
+\usepackage{longtable}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+
+\vspace*{1cm}
+
+\includegraphics[width=0.32\textwidth]{figures/ou_logo.png}
+
+\vspace{1.2cm}
+
+{\Large\textbf{The Open University of Israel}}
+
+\vspace{0.5cm}
+
+{\large\textbf{Department of Physics}}
+
+\vspace{0.5cm}
+
+{\large\textbf{Advanced Laboratory}}
+
+\vspace{2.0cm}
+
+{\Huge\bfseries Haynes--Shockley Experiment}
+
+\vspace{0.5cm}
+
+{\Large Minority Carrier Transport in Semiconductors}
+
+\vspace{1.2cm}
+
+{\large\itshape
+Including a Preliminary Characterization\\
+of a p--n Junction Diode and an NPN Bipolar Transistor}
+
+\vspace{1.4cm}
+
+{\Large\textbf{Laboratory Report}}
+\vspace{2.4cm}
+
+{\large\textbf{Authors:}\quad \\Eli Ofek\\
+Alon Shamay}
+
+\vspace{1.2cm}
+
+{\small\textbf{Date:}\\
+July 2026}
+
+\vfill
+
+\end{titlepage}
+
+
+\input{sections/abstract}
+\newpage
+
+\tableofcontents
+\clearpage
+\input{sections/introduction}
+
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Preliminary Experiment: Characterization of Semiconductor Devices}
+
+
+The preliminary experiment investigates the electrical characteristics of two fundamental semiconductor devices: the p--n junction diode and the NPN bipolar junction transistor (BJT). Since semiconductor device physics is a broad field, only the concepts directly relevant to the present experiment are introduced. The discussion is therefore limited to the operating principles required for the interpretation of the measured current--voltage characteristics.
+
+\subsection{The p--n Junction Diode}
+
+\input{sections/preliminary/diode/theory}
+\input{sections/preliminary/diode/setup}
+\input{sections/preliminary/diode/results}
+\input{sections/preliminary/diode/conclusion}
+
+\newpage
+\subsection{The NPN Bipolar Junction Transistor}
+
+\input{sections/preliminary/npn/theory}
+\input{sections/preliminary/npn/setup}
+\input{sections/preliminary/npn/results}
+\input{sections/preliminary/npn/conclusion}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\section{Haynes--Shockley Experiment}
+
+\input{sections/haynes_shockley/Physical Principle}
+\input{sections/haynes_shockley/Experimental Setup}
+\input{sections/haynes_shockley/Theoretical Background}
+\input{sections/haynes_shockley/Data Processing}
+\input{sections/haynes_shockley/Results and Analysis}
+\input{sections/haynes_shockley/Carrier Mobility}
+\input{sections/haynes_shockley/Diffusion Coefficient}
+\input{sections/haynes_shockley/Effective Carrier Temperature}
+\input{sections/haynes_shockley/Minority-Carrier Lifetime}
+\input{sections/haynes_shockley/Discussion}
+\input{sections/haynes_shockley/Conclusions}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\appendix
+\input{sections/appendix}
+
+\nocite{*}
+\bibliographystyle{unsrt}
+\bibliography{references}
+\end{document}

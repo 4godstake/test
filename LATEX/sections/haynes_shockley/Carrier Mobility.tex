@@ -1,0 +1,69 @@
+\subsection{Carrier Mobility}
+
+The carrier mobility was determined from the measured drift times obtained for different injector--detector separations and applied voltages. For each applied voltage, the injector--detector distance $l$ was fitted as a linear function of the drift time $t_1$, $l = v_d\,t_1 + l_0$, using a weighted least-squares fit that incorporates the individual timing uncertainty of each point obtained from the Gaussian pulse fits (Figure~\ref{fig:l_vs_tdrift}). According to Equation~(2), the drift velocity $v_d$ together with the known electric field $E = V/l$ yields the carrier mobility directly, $\mu_e = v_d/E$.
+
+Figure~\ref{fig:mobility_fits} shows the four individual fits together with the extracted drift velocity, electric field, mobility, and coefficient of determination for each applied voltage.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{../fig5_mobility_fits_per_voltage.png}
+\caption{Linear fits of injector--detector distance versus drift time for each applied voltage. The drift velocity $v_d$ obtained from each fit, together with the corresponding electric field $E=V/l$, gives the carrier mobility $\mu_e = v_d/E$ reported in each panel.}
+\label{fig:mobility_fits}
+\end{figure}
+
+The measured drift distance exhibited an approximately linear dependence on the drift time for all applied voltages, confirming the expected constant drift velocity of the minority-carrier packet. The coefficients of determination ranged from 0.990 to 0.998, indicating excellent agreement between the experimental data and the linear drift model. The carrier mobilities extracted from the fitted slopes are summarized in Table~\ref{tab:mobility} and plotted vs. voltage in Figure \ref{fig:mobility_voltage}.
+
+% Single shared data source for both Table 3 and Figure 8 below
+\pgfplotstableread{
+V     Mu      Unc    RelUnc  Rsq
+10    3910.0  133.3  3.4     0.9896
+20    3553.1  56.8   1.6     0.9977
+30    3237.0  59.0   1.8     0.9970
+40    2884.8  64.3   2.2     0.9955
+}\mobilitydata
+
+\begin{table}[htbp]
+\centering
+\caption{Carrier mobility obtained from the linear fits of drift distance versus drift time.}
+\label{tab:mobility}
+\begin{tabular}{cccc}
+\hline
+Voltage (V) & Mobility (cm$^2$/V$\cdot$s) & Uncertainty & $R^2$\\
+\hline
+\pgfplotstablegetelem{0}{V}\of\mobilitydata\pgfplotsretval & $\pgfplotstablegetelem{0}{Mu}\of\mobilitydata\pgfplotsretval \pm \pgfplotstablegetelem{0}{Unc}\of\mobilitydata\pgfplotsretval$ & \pgfplotstablegetelem{0}{RelUnc}\of\mobilitydata\pgfplotsretval\% & \pgfplotstablegetelem{0}{Rsq}\of\mobilitydata\pgfplotsretval\\
+\pgfplotstablegetelem{1}{V}\of\mobilitydata\pgfplotsretval & $\pgfplotstablegetelem{1}{Mu}\of\mobilitydata\pgfplotsretval \pm \pgfplotstablegetelem{1}{Unc}\of\mobilitydata\pgfplotsretval$ & \pgfplotstablegetelem{1}{RelUnc}\of\mobilitydata\pgfplotsretval\% & \pgfplotstablegetelem{1}{Rsq}\of\mobilitydata\pgfplotsretval\\
+\pgfplotstablegetelem{2}{V}\of\mobilitydata\pgfplotsretval & $\pgfplotstablegetelem{2}{Mu}\of\mobilitydata\pgfplotsretval \pm \pgfplotstablegetelem{2}{Unc}\of\mobilitydata\pgfplotsretval$ & \pgfplotstablegetelem{2}{RelUnc}\of\mobilitydata\pgfplotsretval\% & \pgfplotstablegetelem{2}{Rsq}\of\mobilitydata\pgfplotsretval\\
+\pgfplotstablegetelem{3}{V}\of\mobilitydata\pgfplotsretval & $\pgfplotstablegetelem{3}{Mu}\of\mobilitydata\pgfplotsretval \pm \pgfplotstablegetelem{3}{Unc}\of\mobilitydata\pgfplotsretval$ & \pgfplotstablegetelem{3}{RelUnc}\of\mobilitydata\pgfplotsretval\% & \pgfplotstablegetelem{3}{Rsq}\of\mobilitydata\pgfplotsretval\\
+\hline
+\end{tabular}
+\end{table}
+
+
+
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+xlabel={Voltage (V)},
+ylabel={Mobility (cm$^2$/V$\cdot$s)},
+xtick={10,20,30,40},
+xmin=5, xmax=45,
+ymin=2500, ymax=4500,
+width=0.9\textwidth,
+height=0.6\textwidth,
+grid=major,
+]
+\addplot [
+only marks,
+mark=*,
+mark size=2pt,
+color=blue,
+error bars/y dir=both,
+error bars/y explicit,
+] table [x=V, y=Mu, y error=Unc] {\mobilitydata};
+\end{axis}
+\end{tikzpicture}
+\caption{Carrier mobility as a function of applied voltage. Error bars represent the uncertainties reported in Table~\ref{tab:mobility}.}
+\label{fig:mobility_voltage}
+\end{figure}

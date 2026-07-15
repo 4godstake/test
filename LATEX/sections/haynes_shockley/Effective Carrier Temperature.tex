@@ -1,0 +1,38 @@
+\subsection{Effective Carrier Temperature}
+\label{sec:teff}
+
+The carrier mobility and diffusion coefficient obtained above are linked by the Einstein relation, which for a carrier population in thermal equilibrium with the lattice reads
+\begin{equation}
+\frac{D_e}{\mu_e} = \frac{k_BT}{q},
+\end{equation}
+where $k_B$ is the Boltzmann constant, $q$ is the elementary charge, and $T$ is the carrier temperature. Under ambient conditions ($T \approx 300\,\mathrm{K}$), the right-hand side evaluates to $k_BT/q \approx 0.0259\,\mathrm{V}$. Using the independently measured values of $D_e$ and $\mu_e$ from Tables~\ref{tab:mobility} and~\ref{tab:diffusion}, an \emph{effective carrier temperature} can be defined for each applied voltage as
+\begin{equation}
+T_{\mathrm{eff}} = \frac{q}{k_B}\,\frac{D_e}{\mu_e}.
+\end{equation}
+
+Figure~\ref{fig:teff} summarizes the mobility, diffusion coefficient, and effective carrier temperature as a function of applied voltage, with the ambient temperature (300~K) indicated for reference. The resulting values, computed directly from the fitted $D_e$ and $\mu_e$, are listed in Table~\ref{tab:teff}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{../fig4_per_voltage_mu_D_Teff.png}
+    \caption{Summary of the mobility (left), diffusion coefficient (center), and effective carrier temperature $T_{\mathrm{eff}} = (q/k_B)(D_e/\mu_e)$ (right) as a function of applied voltage. The dashed line marks the ambient lattice temperature of 300~K.}
+    \label{fig:teff}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Effective carrier temperature obtained from the Einstein relation using the measured mobility and diffusion coefficient at each applied voltage.}
+\label{tab:teff}
+\begin{tabular}{ccc}
+\hline
+Voltage (V) & $T_{\mathrm{eff}}$ (K) & $T_{\mathrm{eff}}/T_{\mathrm{ambient}}$\\
+\hline
+10 & $277 \pm 13$ & 0.92\\
+20 & $379 \pm 8$ & 1.26\\
+30 & $449 \pm 9$ & 1.50\\
+40 & $486 \pm 17$ & 1.62\\
+\hline
+\end{tabular}
+\end{table}
+
+At 10~V, the effective carrier temperature is close to the ambient value of 300~K, consistent with a minority-carrier population that is still approximately in thermal equilibrium with the germanium lattice at low electric field. As the applied voltage increases, however, $T_{\mathrm{eff}}$ rises well above ambient, reaching approximately $486\,\mathrm{K}$ at 40~V, a factor of 1.6 above the lattice temperature. This trend indicates that the minority carriers are progressively heated by the applied electric field: at higher fields, carriers gain energy from the field between scattering events faster than they can dissipate it to the lattice via phonon emission, so their effective kinetic temperature exceeds that of the crystal. This ``hot-carrier'' effect provides a physical explanation, rather than a purely experimental one, for the systematic decrease of the measured mobility with increasing voltage discussed in the previous section: as the carrier temperature rises, phonon scattering becomes more effective at randomizing the carrier momentum, reducing the drift mobility even though the carriers remain non-degenerate. The same heating also accounts for the non-monotonic behavior of the diffusion coefficient, since $D_e = (k_BT_{\mathrm{eff}}/q)\,\mu_e$ depends on the competition between the rising effective temperature and the falling mobility; their product increases from 10 to 30~V and then decreases slightly at 40~V once the drop in mobility outweighs the further increase in $T_{\mathrm{eff}}$.

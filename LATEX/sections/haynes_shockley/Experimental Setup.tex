@@ -1,0 +1,51 @@
+\subsection{Experimental Setup}
+
+The experimental arrangement employed in the Haynes--Shockley experiment is illustrated in Figure~\ref{fig:hs_setup}, while a photograph of the actual apparatus is presented in Figure~\ref{fig:hs_photo}. The Device Under Test (DUT) consisted of a uniformly doped p-type germanium rod equipped with an optical injection system and a movable Schottky detector. A pulsed infrared laser ($\lambda = 905\,\mathrm{nm}$) generated a localized packet of minority carriers near one end of the sample. A constant voltage $V$ applied across the germanium rod established an approximately uniform electric field,
+
+\begin{equation}
+E=\frac{V}{l},
+\end{equation}
+
+where $l$ is the length of the germanium sample.
+
+The injected carrier packet propagated along the rod under the influence of the electric field and was detected by the movable Schottky contact positioned at a distance $d$ from the injection point. The resulting transient signal was amplified and recorded using a digital oscilloscope. A typical oscilloscope waveform is shown in Figure~\ref{fig:oscilloscope}.
+
+Measurements were carried out for several values of the applied voltage and injector--detector separation, thereby spanning a range of electric-field strengths and drift distances. The complete experimental dataset consisted of \textbf{44 measurement folders}, each corresponding to a unique combination of these parameters and containing multiple oscilloscope waveforms stored in CSV format. Each waveform comprised approximately \textbf{2500 sampled voltage points}, yielding a dataset of several hundred thousand individual measurements.
+
+Because of the size of the dataset, all waveform processing was performed using a custom Python analysis pipeline developed for this work. The software automatically organized the measurement files, fitted a Gaussian to the detected pulse in every waveform to extract its arrival (drift) time, amplitude, and temporal width with propagated uncertainties, and generated the datasets used in the subsequent mobility, diffusion, carrier-lifetime, and effective-temperature analyses.
+
+\begin{figure}[H]
+    \centering
+
+    % Top
+    \begin{subfigure}{0.65\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/haynes_shockley/schematic.png}
+        \caption{Experimental schematic}
+        \label{fig:hs_setup}
+    \end{subfigure}
+
+    \vspace{0.5cm}
+
+    % Bottom left
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/haynes_shockley/photograph.png}
+        \caption{Photograph of the apparatus}
+        \label{fig:hs_photo}
+    \end{subfigure}
+    \hfill
+    % Bottom right
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/haynes_shockley/oscilloscope.png}
+        \caption{Representative oscilloscope waveform}
+        \label{fig:oscilloscope}
+    \end{subfigure}
+
+    \caption{Overview of the Haynes--Shockley experiment: (a) experimental schematic, (b) photograph of the apparatus, and (c) representative oscilloscope waveform of the detected minority-carrier pulse.}
+    \label{fig:hs_overview}
+\end{figure}
+
+
+\newpage

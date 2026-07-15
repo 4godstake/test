@@ -1,0 +1,23 @@
+\begin{thebibliography}{1}
+
+\bibitem{labguide}
+{The Open University of Israel}.
+\newblock Advanced laboratory -- haynes--shockley experiment, 2026.
+\newblock Laboratory Guide.
+
+\bibitem{barlev_semiconductors}
+Adir Bar-Lev and Gadi Golan.
+\newblock {\em Semiconductors}.
+\newblock The Open University of Israel, 1997.
+
+\bibitem{barlev_devices}
+Adir Bar-Lev and Gadi Golan.
+\newblock {\em Semiconductor Devices and Microelectronics: Course Book}.
+\newblock The Open University of Israel, 2000.
+
+\bibitem{haynes1951}
+J.~R. Haynes and W.~Shockley.
+\newblock The mobility and life of injected holes and electrons in germanium.
+\newblock {\em Physical Review}, 81(5):835--843, 1951.
+
+\end{thebibliography}

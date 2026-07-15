@@ -1,0 +1,15 @@
+\subsubsection{Setup}
+
+The current--voltage characteristics of the 1N4007 silicon rectifier diode, serving as the Device Under Test (DUT), were measured using the Cobra3 data acquisition system. The system integrates a programmable voltage source with simultaneous voltage and current measurement channels, enabling automated acquisition of the diode I--V characteristic.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\textwidth]{figures/preliminary/diode_setup.png}
+\caption{Electrical connections used for the diode current--voltage measurements.}
+\label{fig:diode_setup}
+\end{figure}
+
+
+As shown in Figure~\ref{fig:diode_setup}, the 1N4007 diode was connected in series with the function generator while the voltage across the device and the current through it were recorded simultaneously. The function generator was configured to perform a DC voltage ramp, sweeping the applied voltage from \SI{-300}{\milli\volt} to \SI{920}{\milli\volt} in \SI{20}{\milli\volt} increments. At each voltage step, the corresponding diode current was measured and stored by the Cobra3 software.
+
+The voltage measurement channel was configured with a \SI{3}{\volt} range, providing sufficient resolution over the entire measurement interval. The acquired data were subsequently exported for analysis and comparison with the theoretical current--voltage model.

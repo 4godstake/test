@@ -1,0 +1,43 @@
+\subsection{Diffusion Coefficient}
+
+The diffusion coefficient was determined from the temporal broadening of the detected carrier pulse during its propagation through the germanium sample.
+
+Starting from the diffusion relation (Equation~(3)), written here using the equivalent constant $16\ln 2$,
+\begin{equation}
+(d\,\Delta t)^2 = 16\ln(2)\,D_e\,t_1^{3},
+\end{equation}
+the quantity $(d\,\Delta t)^2$ is expected to be directly proportional to $t_1^3$, with the constant of proportionality $16\ln(2)\,D_e$. Rather than linearizing this relation with logarithms as in the original formulation, $(d\,\Delta t)^2$ was plotted directly against $t_1^3$ for each applied voltage, and a straight line forced through the origin was fitted,
+\begin{equation}
+(d\,\Delta t)^2 = \big[16\ln(2)\,D_e\big]\,t_1^{3}.
+\end{equation}
+Forcing the fit through the origin is physically motivated, since $(d\Delta t)^2 \to 0$ as $t_1 \to 0$, and it removes the additional free parameter (and associated uncertainty) of an unconstrained intercept. The diffusion coefficient is then recovered directly from the fitted slope $m = 16\ln(2)\,D_e$ as $D_e = m/[16\ln(2)]$.
+
+Figure~\ref{fig:diffusion} shows the linearized, forced-origin fits obtained for each of the four applied voltages, together with the resulting diffusion coefficient and coefficient of determination.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{../fig7_diffusion_linearized_per_voltage.png}
+    \caption{Linearized diffusion fits, $(d\,\Delta t)^2$ versus $t_1^{3}$, forced through the origin, for the four applied voltages. The diffusion coefficient $D_e$ is obtained from the fitted slope according to $(d\Delta t)^2 = 16\ln(2)\,D_e\,t_1^3$.}
+    \label{fig:diffusion}
+\end{figure}
+
+
+The diffusion coefficients calculated for the four applied voltages are summarized in Table~\ref{tab:diffusion}. Unlike the carrier mobility, the diffusion coefficient does not decrease monotonically with applied voltage: it rises from 10~V to 30~V and then decreases slightly at 40~V. This behavior, and its connection to carrier heating, is discussed further in Section~\ref{sec:teff}.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of the measured diffusion coefficients for each applied voltage, obtained from the forced-origin linearized fits shown in Figure~\ref{fig:diffusion}.}
+\label{tab:diffusion}
+\begin{tabular}{ccc}
+\hline
+Voltage (V) & $D$ (cm$^2$/s) & $R^2$ \\
+\hline
+10 & $93.4 \pm 2.8$ & 0.9708\\
+20 & $116.0 \pm 1.8$ & 0.9924\\
+30 & $125.1 \pm 1.1$ & 0.9975\\
+40 & $120.7 \pm 3.1$ & 0.9793\\
+\hline
+\end{tabular}
+\end{table}
+
+\newpage

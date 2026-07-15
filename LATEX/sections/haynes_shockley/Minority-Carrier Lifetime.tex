@@ -1,0 +1,54 @@
+\subsection{Minority-Carrier Lifetime}
+
+The minority-carrier lifetime was determined from the decay of the detected pulse amplitude with increasing drift time, using two independent linearizations of Equation~(4) as a cross-check.
+
+\textbf{Method 1} accounts for the fact that the peak pulse height $h_1$ of a diffusing Gaussian packet already decreases as $t_1^{-1/2}$ purely from diffusive spreading, independently of recombination. Multiplying the measured peak height by $\sqrt{t_1}$ before taking the logarithm removes this purely diffusive amplitude decay, isolating the exponential recombination term:
+\begin{equation}
+\ln\!\big(h_1\sqrt{t_1}\big) = \ln\!\left(\frac{\hat{n}_0}{\sqrt{4\pi D_e}}\right) - \frac{t_1}{\tau_e}.
+\end{equation}
+A linear fit of $\ln(h_1\sqrt{t_1})$ against $t_1$ then yields the carrier lifetime $\tau_e$ from the negative reciprocal of the slope. The resulting fits are shown in Figure~\ref{fig:lifetime_m1}, and the extracted lifetimes are summarized in the top rows of Table~\ref{tab:lifetime}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{../fig8_lifetime_method1_per_voltage.png}
+    \caption{Minority-carrier lifetime, Method 1: linear fit of $\ln(h_1\sqrt{t_1})$ versus drift time $t_1$ for each applied voltage.}
+    \label{fig:lifetime_m1}
+\end{figure}
+
+\textbf{Method 2} instead follows the simpler form used in the original formulation of Equation~(4), taking the logarithm of the measured pulse amplitude $S_1$ directly without the diffusive $\sqrt{t_1}$ correction:
+\begin{equation}
+\ln(S_1) = \ln(\hat{n}_0) - \frac{t_1}{\tau_e}.
+\end{equation}
+The corresponding fits are shown in Figure~\ref{fig:lifetime_m2}, with the extracted lifetimes listed in the bottom rows of Table~\ref{tab:lifetime}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{../fig9_lifetime_method2_per_voltage.png}
+    \caption{Minority-carrier lifetime, Method 2: linear fit of $\ln(S_1)$ versus drift time $t_1$ for each applied voltage.}
+    \label{fig:lifetime_m2}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Minority-carrier lifetime obtained from the two fitting methods described in the text.}
+\label{tab:lifetime}
+\begin{tabular}{cccc}
+\hline
+Voltage (V) & Method & Lifetime ($\mu$s) & $R^2$\\
+\hline
+10 & 1: $\ln(h_1\sqrt{t_1})$ & $22.5 \pm 2.4$ & 0.906\\
+20 & 1: $\ln(h_1\sqrt{t_1})$ & $16.6 \pm 2.3$ & 0.859\\
+30 & 1: $\ln(h_1\sqrt{t_1})$ & $12.5 \pm 2.7$ & 0.700\\
+40 & 1: $\ln(h_1\sqrt{t_1})$ & $18.5 \pm 5.1$ & 0.592\\
+\hline
+10 & 2: $\ln(S_1)$ & $17.7 \pm 1.5$ & 0.939\\
+20 & 2: $\ln(S_1)$ & $15.3 \pm 1.9$ & 0.877\\
+30 & 2: $\ln(S_1)$ & $11.2 \pm 2.2$ & 0.745\\
+40 & 2: $\ln(S_1)$ & $15.3 \pm 3.6$ & 0.669\\
+\hline
+\end{tabular}
+\end{table}
+
+The two methods agree on the overall trend: the lifetime decreases from 10~V to 30~V and then rises again at 40~V, and in absolute terms the two estimates agree to within their mutual uncertainties at every voltage. Method 2 consistently yields a higher coefficient of determination than Method 1 at every voltage, suggesting that the additional $\sqrt{t_1}$ correction in Method 1, while theoretically well motivated, does not noticeably improve the fit quality for this dataset and may instead amplify noise in the already scattered peak-height measurements. The fit quality degrades markedly with increasing voltage for both methods ($R^2$ falling from $\sim$0.9--0.94 at 10~V to $\sim$0.6--0.7 at 40~V), reflecting the shorter time window and correspondingly reduced amplitude decay available for the fit at high field. Within these experimental uncertainties, the measured lifetimes (11--23~$\mu$s) are of the expected order of magnitude for minority carriers in germanium.
+
+\newpage

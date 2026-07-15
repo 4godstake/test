@@ -1,0 +1,16 @@
+\section{Data Processing}
+
+The oscilloscope waveforms were exported as CSV files and processed with a dedicated Python analysis pipeline (NumPy/SciPy for fitting, Matplotlib for visualization). The complete dataset consists of 44 measurements, spanning four applied voltages (10, 20, 30, and 40~V) and injector--detector separations from 3~mm to 8~mm.
+
+For each waveform, the baseline was corrected and a Gaussian was fitted to the detected pulse to extract its peak time (drift time $t_1$), amplitude $S_1$, and width. The uncertainty on each drift time was taken directly from the covariance of the Gaussian fit, giving every point in the subsequent drift-distance-versus-time analysis an individual error bar.
+
+Figure~\ref{fig:l_vs_tdrift} shows the complete set of injector--detector distance versus drift-time measurements for all four applied voltages. The clear linear trend within each voltage series, together with the expected ordering (higher voltage $\rightarrow$ shorter drift time for a given distance), confirms that the pulses were identified and timed consistently across the full dataset. This dataset forms the common input for the mobility, diffusion, and carrier-lifetime analyses described in the following sections.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{../fig1_l_vs_tdrift.png}
+    \caption{Injector--detector distance $l$ versus measured drift time $t_1$ for all four applied voltages, with linear fits superimposed. The reduced slope with increasing voltage reflects the higher drift velocity at higher electric field.}
+    \label{fig:l_vs_tdrift}
+\end{figure}
+
+\newpage
